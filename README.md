@@ -64,3 +64,23 @@ del archivo abierto, pero entonces abren y cierran el archivo en cada búsqueda.
 node --test proyecto_unidad3/tests/grafo.test.js
 node --test                                # todas, incluidas las de archivos indexados
 ```
+
+## APE07: índice disperso (registros de longitud fija)
+
+`proyecto_unidad3/logic/busqueda_indice_disperso.js` es la consulta indexada de la práctica 07.
+El catálogo tiene registros de 64 bytes y un índice disperso (1 ancla cada 100 registros, ~0,6 % del
+archivo). Cada consulta hace una búsqueda binaria sobre el índice en RAM y **una sola** lectura en disco.
+
+```js
+const d = require("./proyecto_unidad3/logic/busqueda_indice_disperso.js");
+d.construirCatalogoDisperso("datos_indexados/catalogo.dat", 200000);
+const cat = d.abrirCatalogoDisperso("datos_indexados/catalogo.dat");
+d.consultarIndexado(cat, 54321);    // { encontrado, registro, comparaciones, lecturas: 1 }
+d.consultarSecuencial(cat, 54321);  // línea base: recorre el archivo
+d.cerrarCatalogoDisperso(cat);
+```
+
+Scripts de la guía (en la raíz): `lab07_busqueda_memoria.js`, `lab07_indice.js` (genera `catalogo.dat`
+y `catalogo.dat.idx`), `lab07_consulta_indexada.js` y `lab07_medicion.js`. Resultados en
+`Cuadro_Comparativo_Rendimiento_U2.md`. Pruebas: `npm test`.
+
