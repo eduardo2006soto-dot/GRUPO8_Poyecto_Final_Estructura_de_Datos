@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Despacho de Patrullas</title>
+
+    <!-- Mapa Leaflet desde internet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Estilos locales (al estar en view/, apunta directamente a estilo.css) -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- Panel izquierdo: Controles -->
+    <div id="panel-control">
+        <h2>🚨 Panel ECU-911 Loja</h2>
+
+        <button id="btn-alarma-grafo" class="boton">DESPACHO POR GRAFO (DIJKSTRA)</button>
+        <button id="btn-alarma" class="boton">ACTIVAR ALARMA BANCARIA (OSRM)</button>
+        <button id="btn-reiniciar" class="boton">RESTABLECER PATRULLAS</button>
+
+        <div id="consola">Esperando emergencias...</div>
+    </div>
+
+    <!-- Panel derecho: El mapa -->
+    <div id="mapa"></div>
+
+    <!-- Archivos de lógica JavaScript (subiendo un nivel desde view/ hacia logic/) -->
+    <script src="../logic/mapa.js"></script>
+    <script src="../logic/sectores.js"></script>
+    <script src="../logic/grafo.js"></script>
+    <script src="../logic/mergesort.js"></script>
+    <script src="../logic/patrullas.js"></script>
+    <script src="../logic/navegacion.js"></script>
+    <script src="../logic/controlers.js"></script>
+</body>
+</html>
