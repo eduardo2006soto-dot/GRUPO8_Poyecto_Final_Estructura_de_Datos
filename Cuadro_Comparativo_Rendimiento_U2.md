@@ -33,6 +33,17 @@ Nota: las lecturas de la secuencial son bloques de 64 KB. Los tiempos dependen d
 caché del sistema operativo; las comparaciones y las lecturas no. Vuelva a ejecutar
 `node lab07_medicion.js` en su máquina para registrar sus propios valores.
 
+## 4. Priorización energética de tareas — Planificador Lineal vs. Min-Heap (APE08)
+
+Medido con `performance.now()` en Node.js (`lab08_planificador_lineal.js`, `lab08_min_heap.js` y `lab08_benchmark.js`).
+*(Nota: En la ejecución aislada de `node lab08_planificador_lineal.js` para `n = 20.000`, el tiempo registrado fue de `502,84 ms` con `200.010.000` comparaciones).*
+
+| Volumen (`n`) | Planificador Lineal Tiempo (ms) | Planificador Lineal Comparaciones | Min-Heap Tiempo (ms) | Min-Heap Comparaciones | Energía Total Despachada (Wh) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.000 | 1,52 | 500.500 | 1,44 | 17.206 | 50.123,45 |
+| 5.000 | 22,20 | 12.502.500 | 1,67 | 109.778 | 248.526,27 |
+| 20.000 | 494,64 | 200.010.000 | 5,21 | 518.426 | 997.107,89 |
+
 ## Conclusión
 
 Con 1.000.000 de registros la consulta indexada hace 14 comparaciones y 1 lectura a disco frente a
