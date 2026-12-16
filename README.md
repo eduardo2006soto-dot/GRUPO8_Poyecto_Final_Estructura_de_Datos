@@ -84,3 +84,22 @@ Scripts de la guía (en la raíz): `lab07_busqueda_memoria.js`, `lab07_indice.js
 y `catalogo.dat.idx`), `lab07_consulta_indexada.js` y `lab07_medicion.js`. Resultados en
 `Cuadro_Comparativo_Rendimiento_U2.md`. Pruebas: `npm test`.
 
+## Unidad 3: árboles
+
+Código en `proyecto_unidad3/logic/arboles/`. No modifica los módulos de ordenación ni de búsqueda.
+
+| Clase | Responsabilidad | Por qué árbol y no arreglo o lista |
+|---|---|---|
+| `NodoArbol`, `NodoBinario`, `NodoAVL`, `NodoNario` | Guardar el valor y los enlaces a los hijos | Cada nodo puede tener varios sucesores |
+| `ArbolBase` | Los cuatro recorridos | Define una sola vez el recorrido de cualquier jerarquía |
+| `ArbolBinarioBusqueda` | Insertar, buscar, eliminar y consultar rangos | Búsqueda O(h) sin desplazar elementos; O(n) si se degenera |
+| `ArbolAVL` | Mantener el equilibrio con rotaciones | Garantiza insertar, buscar y eliminar en O(log n) |
+| `ArbolNario` | Jerarquías con cualquier número de hijos | Representa la relación padre-hijo y permite operar sobre subárboles |
+| `JerarquiaOperativa` | Sector → Patrulla | Las patrullas de un sector son un subárbol |
+| `ArbolCaminosMinimos` | Rutas calculadas por Dijkstra | Las rutas comparten tramos desde la raíz |
+| `IndicePatrullas` (fachada, no es un árbol) | Une el AVL y la jerarquía | Ofrece una sola interfaz al resto del sistema |
+
+```bash
+npm run test:arboles
+npm run benchmark:arboles
+```
