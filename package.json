@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
+    "test:arboles": "node --test tests/arboles.test.js",
+    "benchmark:arboles": "node benchmark_arboles.js",
     "benchmark:busquedas": "node benchmark_busquedas.js",
     "lab07:memoria": "node lab07_busqueda_memoria.js",
     "lab07:indice": "node lab07_indice.js",
